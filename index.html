@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>読み込み中</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+<p>読み込み中です…</p>
+<script>
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbze4EfZgapmvxX3Fs87vzYdBkE5FXKFV4XP4eWUlv0_wkmk4DHHt7F0MU99b4hPTfnk/exec';
+liff.init({ liffId: '2013028013-AWWHbuhe' }).then(function () {
+  if (!liff.isLoggedIn()) { liff.login(); return; }
+  return liff.getProfile().then(function (p) {
+    var u = new URL(GAS_URL);
+    u.searchParams.set('uid', p.userId);
+    u.searchParams.set('name', p.displayName);
+    location.replace(u.toString());
+  });
+}).catch(function (e) {
+  document.body.textContent = 'エラー: ' + e;
+});
+</script>
+</body>
+</html>
